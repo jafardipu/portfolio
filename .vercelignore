@@ -1,0 +1,6 @@
+# Not needed to build the site. PROFILE.md holds unconfirmed details (phone, notes).
+PROFILE.md
+AGENTS.md
+node_modules
+.next
+.env*.local

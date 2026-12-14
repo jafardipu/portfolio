@@ -1,0 +1,519 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  --color-bg: #05070d;
+  --color-bg-elev: #0a0e18;
+  --color-surface: rgb(255 255 255 / 0.03);
+  --color-surface-2: rgb(255 255 255 / 0.06);
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-fg: #e8ebf4;
+  --color-muted: #a0a8bc;
+  --color-subtle: #737c92;
+  --color-accent: #5eead4;
+  --color-accent-2: #a78bfa;
+  --color-accent-3: #fbbf24;
+  --color-rose: #fb7185;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-reverse: marquee var(--marquee-duration, 40s) linear infinite reverse;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+
+  @keyframes aurora {
+    0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate3d(6%, -4%, 0) scale(1.15) rotate(12deg); }
+    100% { transform: translate3d(-5%, 5%, 0) scale(0.95) rotate(-8deg); }
+  }
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes ping-slow {
+    75%, 100% { transform: scale(2.4); opacity: 0; }
+  }
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+  }
+  @keyframes shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(94 234 212 / 0.28);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent) 0%,
+    #93c5fd 35%,
+    var(--color-accent-2) 65%,
+    var(--color-accent) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+@utility glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveal (driven by components/effects/reveal-observer.tsx)    */
+/* ------------------------------------------------------------------ */
+
+[data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  filter: blur(6px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    translate 0.9s var(--ease-out-expo),
+    scale 0.9s var(--ease-out-expo),
+    filter 0.9s var(--ease-out-expo);
+  transition-delay: var(--delay, 0ms);
+}
+[data-reveal="left"] { translate: -36px 0; }
+[data-reveal="right"] { translate: 36px 0; }
+[data-reveal="scale"] { translate: 0 0; scale: 0.94; }
+[data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  filter: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero entrance (pure CSS, runs before hydration)                     */
+/* ------------------------------------------------------------------ */
+
+@keyframes letter-rise {
+  from { opacity: 0; transform: translateY(0.6em) rotate(6deg); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.letter {
+  display: inline-block;
+  animation: letter-rise 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i) * 32ms + 120ms);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.enter {
+  animation: fade-up 0.9s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Rotating word in the hero: 4 words plus the first one repeated for a clean loop. */
+@keyframes word-cycle {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(-20%); }
+  50%, 70% { transform: translateY(-40%); }
+  75%, 95% { transform: translateY(-60%); }
+  100% { transform: translateY(-80%); }
+}
+.word-cycle {
+  animation: word-cycle 10s var(--ease-out-expo) infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Spotlight cards (driven by components/effects/spotlight.tsx)        */
+/* ------------------------------------------------------------------ */
+
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(94 234 212 / 0.1),
+    rgb(167 139 250 / 0.05) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(94 234 212 / 0.55),
+    rgb(167 139 250 / 0.3) 45%,
+    transparent 75%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+[data-spotlight]:hover::before,
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Rotating border beam                                                */
+/* ------------------------------------------------------------------ */
+
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes beam-spin {
+  to { --beam-angle: 360deg; }
+}
+.beam {
+  position: relative;
+}
+.beam::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 250deg,
+    var(--color-accent) 300deg,
+    var(--color-accent-2) 340deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  animation: beam-spin 7s linear infinite;
+  pointer-events: none;
+}
+
+/* Ring masks: kept in their own rule so the minifier cannot move the composite
+   before the mask shorthand (which would reset it). */
+:is([data-spotlight], .beam)::after {
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ------------------------------------------------------------------ */
+/* Looping illustrations (paused until their section is on screen)     */
+/* ------------------------------------------------------------------ */
+
+.loop {
+  animation-play-state: paused !important;
+}
+.is-in .loop,
+.is-in.loop {
+  animation-play-state: running !important;
+}
+
+/* Deal flow: 7 steps share one 12s timeline so they appear in order and leave together. */
+@keyframes flow-0 {
+  0%, 3% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  7%, 88% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes flow-1 {
+  0%, 12% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  16%, 88% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes flow-2 {
+  0%, 21% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  25%, 88% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes flow-3 {
+  0%, 30% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  34%, 88% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes flow-4 {
+  0%, 39% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  43%, 88% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes flow-5 {
+  0%, 48% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  52%, 88% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes flow-6 {
+  0%, 57% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  61%, 88% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+.flow-item {
+  animation-duration: 12s;
+  animation-iteration-count: infinite;
+  animation-timing-function: var(--ease-out-expo);
+  animation-fill-mode: both;
+}
+
+@keyframes draw-cycle {
+  0%, 62% { stroke-dashoffset: 1; }
+  74%, 88% { stroke-dashoffset: 0; }
+  94%, 100% { stroke-dashoffset: 1; }
+}
+.signature-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-cycle 12s ease-in-out infinite;
+}
+
+@keyframes bar-cycle {
+  0%, 6% { transform: scaleY(0.05); }
+  22%, 80% { transform: scaleY(1); }
+  94%, 100% { transform: scaleY(0.05); }
+}
+.bar {
+  transform-origin: bottom;
+  animation: bar-cycle 8s var(--ease-out-expo) infinite both;
+  animation-delay: calc(var(--i) * 120ms);
+}
+
+@property --pie {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes pie-cycle {
+  0%, 8% { --pie: 0%; }
+  30%, 80% { --pie: 100%; }
+  94%, 100% { --pie: 0%; }
+}
+.pie {
+  background: conic-gradient(
+    var(--color-accent) 0 calc(var(--pie) * 0.42),
+    var(--color-accent-2) 0 calc(var(--pie) * 0.7),
+    var(--color-accent-3) 0 var(--pie),
+    rgb(255 255 255 / 0.06) 0
+  );
+  animation: pie-cycle 8s var(--ease-out-expo) infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+.scan-line {
+  animation: scan 4s linear infinite;
+}
+
+/* Footer pipeline: each step lights up in turn, a pulse travels the rail. */
+@keyframes step-glow {
+  0%, 100% { border-color: var(--color-line); color: var(--color-muted); box-shadow: none; }
+  6%, 14% {
+    border-color: rgb(94 234 212 / 0.7);
+    color: var(--color-fg);
+    box-shadow: 0 0 24px -4px rgb(94 234 212 / 0.55);
+  }
+  22% { border-color: var(--color-line); color: var(--color-muted); box-shadow: none; }
+}
+.pipe-step {
+  animation: step-glow 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.75s);
+}
+@keyframes pulse-travel {
+  0% { left: 0%; opacity: 0; }
+  5% { opacity: 1; }
+  70% { left: 100%; opacity: 1; }
+  75%, 100% { left: 100%; opacity: 0; }
+}
+.pipe-pulse {
+  animation: pulse-travel 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Native <details> disclosure                                         */
+/* ------------------------------------------------------------------ */
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .details-chevron {
+  rotate: 180deg;
+}
+details[open] .details-more {
+  display: none;
+}
+details:not([open]) .details-less {
+  display: none;
+}
+details[open] > .details-body {
+  animation: fade-up 0.6s var(--ease-out-expo) both;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion                                                      */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    filter: none;
+  }
+  .word-cycle,
+  .flow-item,
+  .bar,
+  .pie,
+  .signature-path,
+  .scan-line,
+  .pipe-step {
+    animation: none !important;
+  }
+  .flow-item {
+    opacity: 1;
+  }
+  .pie {
+    --pie: 100%;
+  }
+  .signature-path {
+    stroke-dashoffset: 0;
+  }
+  .pipe-pulse,
+  .scan-line {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout shell                                                        */
+/* ------------------------------------------------------------------ */
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
