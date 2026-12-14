@@ -72,7 +72,7 @@ export const tech = {
   html: { label: "HTML5", si: siHtml5 },
   css: { label: "CSS3", si: siCss },
   sql: { label: "SQL", lucide: Database, color: "#7dd3fc" },
-  dsa: { label: "Data structures and algorithms", lucide: Binary, color: "#5eead4" },
+  dsa: { label: "Data structures and algorithms", lucide: Binary, color: "#60a5fa" },
 
   nextjs: { label: "Next.js", si: siNextdotjs },
   react: { label: "React", si: siReact },
@@ -112,7 +112,7 @@ export const tech = {
   rag: { label: "RAG systems", lucide: Brain, color: "#f0abfc" },
   vectordb: { label: "Vector databases", lucide: Database, color: "#c4b5fd" },
   claude: { label: "Claude", si: siClaude },
-  ai: { label: "AI tools", lucide: Bot, color: "#5eead4" },
+  ai: { label: "AI tools", lucide: Bot, color: "#60a5fa" },
 
   git: { label: "Git", si: siGit },
   github: { label: "GitHub", si: siGithub },

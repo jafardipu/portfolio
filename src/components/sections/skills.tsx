@@ -123,7 +123,7 @@ export function Skills() {
                       <div className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-line-strong" />
                       <div className="absolute inset-8 animate-spin-slow rounded-full border border-line [animation-direction:reverse]" />
                       <div className="absolute inset-0 grid place-items-center">
-                        <span className="grid size-16 place-items-center rounded-2xl border border-line bg-bg shadow-[0_0_40px_-6px_rgb(94_234_212/0.5)]">
+                        <span className="grid size-16 place-items-center rounded-2xl border border-line bg-bg shadow-[0_0_40px_-6px_rgb(96_165_250/0.5)]">
                           <TechIcon id="nextjs" className="size-8 text-fg" />
                         </span>
                       </div>

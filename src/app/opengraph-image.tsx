@@ -19,7 +19,7 @@ export default function OpengraphImage() {
           padding: 72,
           background: "#05070d",
           backgroundImage:
-            "radial-gradient(circle at 15% 10%, rgba(94,234,212,0.28), transparent 45%), radial-gradient(circle at 90% 90%, rgba(167,139,250,0.28), transparent 45%)",
+            "radial-gradient(circle at 15% 10%, rgba(96,165,250,0.28), transparent 45%), radial-gradient(circle at 90% 90%, rgba(167,139,250,0.28), transparent 45%)",
           color: "#e8ebf4",
         }}
       >
@@ -32,7 +32,7 @@ export default function OpengraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg, #5eead4, #a78bfa)",
+              background: "linear-gradient(135deg, #60a5fa, #a78bfa)",
               color: "#05070d",
               fontSize: 32,
               fontWeight: 800,
@@ -47,7 +47,7 @@ export default function OpengraphImage() {
           <div style={{ display: "flex", fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>
             {profile.name}
           </div>
-          <div style={{ display: "flex", fontSize: 34, color: "#5eead4" }}>{profile.oneLine}</div>
+          <div style={{ display: "flex", fontSize: 34, color: "#60a5fa" }}>{profile.oneLine}</div>
         </div>
 
         <div style={{ display: "flex", gap: 12 }}>

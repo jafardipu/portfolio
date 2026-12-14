@@ -65,7 +65,7 @@ export function Contact() {
             <div className="absolute inset-0 bg-grid mask-radial opacity-50" />
             <div className="absolute -bottom-40 -left-20 size-[30rem] animate-aurora rounded-full bg-accent/15 blur-[120px]" />
             <div className="absolute -top-40 -right-20 size-[26rem] animate-aurora rounded-full bg-accent-2/15 blur-[120px] [animation-delay:-8s]" />
-            <div className="absolute inset-0 bg-[radial-gradient(480px_circle_at_var(--mx,50%)_var(--my,50%),rgb(94_234_212/0.07),transparent_60%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(480px_circle_at_var(--mx,50%)_var(--my,50%),rgb(96_165_250/0.07),transparent_60%)]" />
           </div>
 
           <div className="relative grid gap-12 p-6 sm:p-10 md:p-14 lg:grid-cols-[1.15fr_0.85fr]">
@@ -86,9 +86,9 @@ export function Contact() {
               <div data-reveal className="mt-9 flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-accent to-sky-300 px-6 py-3 text-sm font-semibold text-bg shadow-[0_10px_40px_-10px_rgb(94_234_212/0.7)]"
+                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-accent-strong to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_10px_40px_-10px_rgb(37_99_235/0.9)] transition hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_12px_50px_-8px_rgb(37_99_235/1)]"
                 >
-                  <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                  <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                   <Mail aria-hidden className="relative size-4" />
                   <span className="relative">Send an email</span>
                 </a>

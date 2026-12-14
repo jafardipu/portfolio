@@ -40,7 +40,7 @@ function Pipeline() {
   return (
     <div data-inview className="relative mt-10">
       <div aria-hidden className="absolute top-1/2 right-6 left-6 hidden h-px -translate-y-1/2 bg-line sm:block">
-        <span className="loop pipe-pulse absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_16px_4px_rgb(94_234_212/0.6)]" />
+        <span className="loop pipe-pulse absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_16px_4px_rgb(96_165_250/0.6)]" />
       </div>
       <ol className="relative grid grid-cols-3 gap-3 sm:flex sm:justify-between">
         {PIPELINE.map(({ icon: Icon, label }, index) => (
